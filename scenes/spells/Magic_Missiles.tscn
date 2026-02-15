@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://4n8yvnf1udm0"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Spell.gd" id="1_psomc"]
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Effects/Spell_Projectile.gd" id="2_2fo3y"]
+[ext_resource type="PackedScene" uid="uid://n7dofci3q766" path="res://Assets/Projectiles/Magic_Missile.tscn" id="3_77r3k"]
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Effects/Damage.gd" id="3_n4wij"]
+
+[node name="Spell" type="Node"]
+script = ExtResource("1_psomc")
+self_targetable = false
+cooldown = 12000.0
+cast_time = 4000.0
+cast_type = "Channel"
+
+[node name="Spell_Projectile1" type="Node" parent="."]
+script = ExtResource("2_2fo3y")
+projectile = ExtResource("3_77r3k")
+speed = 5
+
+[node name="Damage" type="Node" parent="Spell_Projectile1"]
+script = ExtResource("3_n4wij")
+damage_amount = 15
+damage_type = "Arcane"
+
+[node name="Spell_Projectile2" type="Node" parent="."]
+script = ExtResource("2_2fo3y")
+projectile = ExtResource("3_77r3k")
+speed = 5
+
+[node name="Damage" type="Node" parent="Spell_Projectile2"]
+script = ExtResource("3_n4wij")
+damage_amount = 15
+damage_type = "Arcane"
+
+[node name="Spell_Projectile3" type="Node" parent="."]
+script = ExtResource("2_2fo3y")
+projectile = ExtResource("3_77r3k")
+speed = 5
+
+[node name="Damage" type="Node" parent="Spell_Projectile3"]
+script = ExtResource("3_n4wij")
+damage_amount = 15
+damage_type = "Arcane"

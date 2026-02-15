@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://baq2wogsc57m2"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Spell.gd" id="1_mhsrm"]
+
+[node name="ChainLightning" type="Node"]
+script = ExtResource("1_mhsrm")

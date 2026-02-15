@@ -1,0 +1,95 @@
+[gd_scene load_steps=9 format=3 uid="uid://arena001"]
+
+[ext_resource type="Script" path="res://scripts/TestArena.gd" id="1_arena"]
+[ext_resource type="Script" path="res://scripts/entities/Player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/entities/EnemyDummy.gd" id="3_enemy"]
+[ext_resource type="Script" path="res://scripts/components/C_Health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/components/C_Caster.gd" id="5_caster"]
+[ext_resource type="Script" path="res://scripts/components/C_StatusEffectHandler.gd" id="6_status"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_enemy"]
+radius = 0.5
+height = 2.0
+
+[node name="TestArena" type="Node3D"]
+script = ExtResource("1_arena")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.433, 0.25, 0, 0.5, 0.866, -0.5, -0.75, 0.433, 10, 15, 10)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 8, 12)
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_ground")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5)
+script = ExtResource("2_player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="ComponentHandler" type="Node" parent="Player"]
+
+[node name="C_Health" type="Node" parent="Player/ComponentHandler"]
+script = ExtResource("4_health")
+max_health = 100.0
+
+[node name="C_Caster" type="Node" parent="Player/ComponentHandler"]
+script = ExtResource("5_caster")
+
+[node name="C_StatusEffectHandler" type="Node" parent="Player/ComponentHandler"]
+script = ExtResource("6_status")
+
+[node name="EnemyDummy" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5)
+script = ExtResource("3_enemy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnemyDummy"]
+mesh = SubResource("CapsuleMesh_enemy")
+
+[node name="ComponentHandler" type="Node" parent="EnemyDummy"]
+
+[node name="C_Health" type="Node" parent="EnemyDummy/ComponentHandler"]
+script = ExtResource("4_health")
+max_health = 100.0
+
+[node name="C_StatusEffectHandler" type="Node" parent="EnemyDummy/ComponentHandler"]
+script = ExtResource("6_status")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Label" type="Label" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 10.0
+offset_right = 150.0
+offset_bottom = 50.0
+text = "1=Fireball  2=Poison  3=Smite  Tab=Target"
+horizontal_alignment = 1

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bubvclqx4srmw"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Spell.gd" id="1_3lac1"]
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Effects/Heal_Over_Time.gd" id="2_55i27"]
+
+[node name="Spell" type="Node"]
+script = ExtResource("1_3lac1")
+cooldown = 3000.0
+
+[node name="Heal_Over_Time" type="Node" parent="."]
+script = ExtResource("2_55i27")
+tick_amount = 3
+tick_count = 10

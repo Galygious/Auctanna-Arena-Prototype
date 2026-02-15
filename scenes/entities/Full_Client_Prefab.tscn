@@ -1,0 +1,345 @@
+[gd_scene load_steps=32 format=3 uid="uid://grvfll2rs3va"]
+
+[ext_resource type="Script" path="res://Assets/Player/ManualSpawn.gd" id="1_bd20e"]
+[ext_resource type="Script" path="res://Assets/Player/Player.gd" id="2_hk106"]
+[ext_resource type="Shader" path="res://Assets/Player/Client_Mesh_Outline.gdshader" id="3_bwgms"]
+[ext_resource type="StyleBox" uid="uid://bvo0c5tv1scl0" path="res://Assets/Styles/Bar_Background.tres" id="3_if3dk"]
+[ext_resource type="Script" path="res://Assets/Components/C_Caster.gd" id="4_crngr"]
+[ext_resource type="StyleBox" uid="uid://qnb65bp5ky7g" path="res://Assets/Styles/HealthBar.tres" id="4_sgc5n"]
+[ext_resource type="Material" uid="uid://cis8righmllpf" path="res://Assets/Player/Full_Client_Prefab.tres" id="4_xrv7b"]
+[ext_resource type="Script" path="res://Assets/Player/C_Health.gd" id="5_jx1ux"]
+[ext_resource type="Script" path="res://Assets/Player/Status_Effect_Handler.gd" id="5_qkpwg"]
+[ext_resource type="Script" path="res://Assets/Player/C_Step_Handler.gd" id="10_dfv18"]
+[ext_resource type="Texture2D" uid="uid://qavxxyr47x06" path="res://Assets/Art/User_Interface/Selector_Circle.png" id="10_epixi"]
+[ext_resource type="Script" path="res://Assets/Components/InterpolatedTransform.gd" id="12_waapi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ux6eh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ufglq"]
+render_priority = 0
+shader = ExtResource("3_bwgms")
+shader_parameter/outline_width = 5.0
+shader_parameter/base_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ojo8a"]
+albedo_color = Color(0, 1, 1, 1)
+metallic = 1.0
+emission_enabled = true
+emission = Color(0, 0.376471, 0.396078, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_flgcp"]
+material = SubResource("StandardMaterial3D_ojo8a")
+radius = 0.305
+height = 0.23
+is_hemisphere = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3uyq"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_21oem"]
+material = SubResource("StandardMaterial3D_s3uyq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybkdx"]
+albedo_color = Color(1, 0.643137, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8p8n1"]
+material = SubResource("StandardMaterial3D_ybkdx")
+top_radius = 0.0
+bottom_radius = 0.1
+height = 0.51
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q70mv"]
+albedo_color = Color(0.670588, 0.654902, 0.54902, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ugrfu"]
+material = SubResource("StandardMaterial3D_q70mv")
+top_radius = 0.0
+bottom_radius = 0.75
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eyc0i"]
+top_radius = 0.06
+bottom_radius = 0.16
+height = 0.08
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_86re2"]
+top_radius = 0.064
+bottom_radius = 0.06
+height = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_t7t8b"]
+radius = 0.065
+height = 0.12
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6c4vt"]
+radius = 0.055
+height = 0.5
+
+[sub_resource type="TorusMesh" id="TorusMesh_3hnem"]
+inner_radius = 0.04
+outer_radius = 0.09
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kke1n"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sgttf"]
+radius = 0.04
+height = 0.15
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cyaqt"]
+viewport_path = NodePath("Body/Health_Bar/SubViewport")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pems3"]
+height = 0.5
+radius = 0.6
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1_bd20e")
+
+[node name="Body" type="CharacterBody3D" parent="."]
+collision_mask = 28
+floor_snap_length = 1.0
+platform_floor_layers = 4278190092
+platform_wall_layers = 16
+script = ExtResource("2_hk106")
+
+[node name="ColiderCapsule" type="CollisionShape3D" parent="Body"]
+shape = SubResource("CapsuleShape3D_ux6eh")
+
+[node name="MeshContainer" type="MultiMeshInstance3D" parent="Body"]
+layers = 4
+material_overlay = SubResource("ShaderMaterial_ufglq")
+transparency = 1.0
+
+[node name="Main_Mesh" type="MultiMeshInstance3D" parent="Body/MeshContainer"]
+layers = 4
+material_override = ExtResource("4_xrv7b")
+transparency = 1.0
+
+[node name="Right_Eyeball" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh"]
+transform = Transform3D(0.291743, 0.0655477, -0.0242833, -0.0167958, 0.166899, 0.248722, 0.0678534, -0.240517, 0.165975, 0.165614, 0.696684, -0.405743)
+layers = 4
+mesh = SubResource("SphereMesh_flgcp")
+skeleton = NodePath("../../..")
+
+[node name="Left_Eyeball2" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh"]
+transform = Transform3D(0.291824, -0.0675359, 0.0166617, 0.0242169, 0.166001, 0.248711, -0.0652093, -0.240588, 0.166928, -0.16546, 0.696684, -0.405743)
+layers = 4
+mesh = SubResource("SphereMesh_flgcp")
+skeleton = NodePath("../../..")
+
+[node name="Capsule" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.19209e-07, 0)
+layers = 4
+mesh = SubResource("CapsuleMesh_21oem")
+skeleton = NodePath("../../..")
+
+[node name="Nose" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh"]
+transform = Transform3D(1, 0, 0, 0, -2.78364e-08, 1, 0, -0.636822, -4.37114e-08, 1.57877e-08, 0.5, -0.638818)
+layers = 4
+mesh = SubResource("CylinderMesh_8p8n1")
+skeleton = NodePath("../../..")
+
+[node name="Hat" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh"]
+transform = Transform3D(1, 2.30852e-08, -6.59319e-09, -2.30852e-08, 0.849165, -0.528127, -6.59319e-09, 0.528127, 0.849165, -4.4229e-09, 0.85587, 0.198816)
+layers = 4
+mesh = SubResource("CylinderMesh_ugrfu")
+skeleton = NodePath("../../..")
+
+[node name="Arm" type="MultiMeshInstance3D" parent="Body/MeshContainer/Main_Mesh"]
+transform = Transform3D(0.274714, 1.45451e-08, 0.961526, 0.319951, 0.943014, -0.0914123, -0.906732, 0.332754, 0.25906, -0.526833, -0.0227616, -0.23783)
+layers = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm"]
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0.287235, 0.0362555)
+layers = 4
+mesh = SubResource("CylinderMesh_eyc0i")
+skeleton = NodePath("../../../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm"]
+transform = Transform3D(0.740652, -0.621205, -0.256004, -3.96326e-08, 0.381022, -0.924566, 0.671889, 0.684782, 0.282205, 0.0967937, 0.226617, -0.0929718)
+layers = 4
+mesh = SubResource("CylinderMesh_86re2")
+skeleton = NodePath("../../../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.221962, 0.148887, -0.231006)
+layers = 4
+mesh = SubResource("SphereMesh_t7t8b")
+skeleton = NodePath("../../../..")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm"]
+transform = Transform3D(-1.60955e-08, -0.929738, -0.368222, -4.06401e-08, 0.368222, -0.929738, 1, 0, -4.37114e-08, 0.411906, 0.0736779, -0.230625)
+layers = 4
+mesh = SubResource("CapsuleMesh_6c4vt")
+skeleton = NodePath("")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm"]
+transform = Transform3D(-1.49229e-08, -0.939919, -0.341397, -4.10852e-08, 0.341397, -0.939919, 1, 0, -4.37114e-08, 0.625634, -0.00749804, -0.22613)
+layers = 4
+mesh = SubResource("TorusMesh_3hnem")
+skeleton = NodePath("")
+
+[node name="Palm" type="MultiMeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm"]
+transform = Transform3D(1.76807, 0.446639, -0.28276, -0.497995, 1.06433, 0.389014, 0.791165, -0.328194, 0.876764, 0.618323, 0.00774147, -0.210456)
+layers = 4
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm/Palm"]
+transform = Transform3D(0.00791111, 0.0241582, 0.0348563, 0.0434194, 0.0121691, -0.0101234, -0.012804, 0.0561932, -0.0127929, 0.0412594, 0.040209, 0.037667)
+layers = 4
+mesh = SubResource("CapsuleMesh_kke1n")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm/Palm"]
+transform = Transform3D(0.00219929, 0.0403187, 0.0190142, 0.0319809, 0.00421491, -0.0171609, -0.0127744, 0.0174935, -0.0396889, 0.0924425, 0.0326941, -0.00701046)
+layers = 4
+mesh = SubResource("CapsuleMesh_kke1n")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm/Palm"]
+transform = Transform3D(0.00219929, 0.0403187, 0.0190142, 0.0319809, 0.00421491, -0.0171609, -0.0127744, 0.0174935, -0.0396889, 0.097459, 0.00309774, -0.0350193)
+layers = 4
+mesh = SubResource("CapsuleMesh_kke1n")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm/Palm"]
+transform = Transform3D(0.00219929, 0.0403187, 0.0190142, 0.0319809, 0.00421491, -0.0171609, -0.0127744, 0.0174935, -0.0396889, 0.097459, -0.0361806, -0.0448558)
+layers = 4
+mesh = SubResource("CapsuleMesh_kke1n")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm/Palm"]
+transform = Transform3D(0.990847, 0.0575065, 0.122126, 0.0229523, 0.819772, -0.572231, -0.133022, 0.569797, 0.810951, 0.0393777, -0.000566259, -0.0342819)
+layers = 4
+mesh = SubResource("CapsuleMesh_sgttf")
+
+[node name="Arm2" type="MultiMeshInstance3D" parent="Body/MeshContainer/Main_Mesh"]
+transform = Transform3D(-0.292922, -8.4599e-09, -0.956136, 0.375097, 0.919835, -0.114915, -0.879488, 0.392305, 0.26944, 0.525252, 0, -0.250833)
+layers = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2"]
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0.287235, 0.0362555)
+layers = 4
+mesh = SubResource("CylinderMesh_eyc0i")
+skeleton = NodePath("../../../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2"]
+transform = Transform3D(0.740652, -0.621205, -0.256004, -3.96326e-08, 0.381022, -0.924566, 0.671889, 0.684782, 0.282205, 0.0967937, 0.226617, -0.0929718)
+layers = 4
+mesh = SubResource("CylinderMesh_86re2")
+skeleton = NodePath("../../../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.221962, 0.148887, -0.231006)
+layers = 4
+mesh = SubResource("SphereMesh_t7t8b")
+skeleton = NodePath("../../../..")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2"]
+transform = Transform3D(-1.60955e-08, -0.929738, -0.368222, -4.06401e-08, 0.368222, -0.929738, 1, 0, -4.37114e-08, 0.411906, 0.0736779, -0.230625)
+layers = 4
+mesh = SubResource("CapsuleMesh_6c4vt")
+skeleton = NodePath("")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2"]
+transform = Transform3D(-1.49229e-08, -0.939919, -0.341397, -4.10852e-08, 0.341397, -0.939919, 1, 0, -4.37114e-08, 0.625634, -0.00749804, -0.22613)
+layers = 4
+mesh = SubResource("TorusMesh_3hnem")
+skeleton = NodePath("")
+
+[node name="Palm" type="MultiMeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2"]
+transform = Transform3D(1.76807, 0.446639, -0.28276, -0.497995, 1.06433, 0.389014, 0.791165, -0.328194, 0.876764, 0.618323, 0.00774147, -0.210456)
+layers = 4
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2/Palm"]
+transform = Transform3D(0.00791111, 0.0241582, 0.0348563, 0.0434194, 0.0121691, -0.0101234, -0.012804, 0.0561932, -0.0127929, 0.0412594, 0.040209, 0.037667)
+layers = 4
+mesh = SubResource("CapsuleMesh_kke1n")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2/Palm"]
+transform = Transform3D(0.00219929, 0.0403187, 0.0190142, 0.0319809, 0.00421491, -0.0171609, -0.0127744, 0.0174935, -0.0396889, 0.0924425, 0.0326941, -0.00701046)
+layers = 4
+mesh = SubResource("CapsuleMesh_kke1n")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2/Palm"]
+transform = Transform3D(0.00219929, 0.0403187, 0.0190142, 0.0319809, 0.00421491, -0.0171609, -0.0127744, 0.0174935, -0.0396889, 0.097459, 0.00309774, -0.0350193)
+layers = 4
+mesh = SubResource("CapsuleMesh_kke1n")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2/Palm"]
+transform = Transform3D(0.00219929, 0.0403187, 0.0190142, 0.0319809, 0.00421491, -0.0171609, -0.0127744, 0.0174935, -0.0396889, 0.097459, -0.0361806, -0.0448558)
+layers = 4
+mesh = SubResource("CapsuleMesh_kke1n")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/MeshContainer/Main_Mesh/Arm2/Palm"]
+transform = Transform3D(0.990847, 0.0575065, 0.122126, 0.0229523, 0.819772, -0.572231, -0.133022, 0.569797, 0.810951, 0.0393777, -0.000566259, -0.0342819)
+layers = 4
+mesh = SubResource("CapsuleMesh_sgttf")
+
+[node name="Health_Bar" type="Node3D" parent="Body"]
+
+[node name="SubViewport" type="SubViewport" parent="Body/Health_Bar"]
+disable_3d = true
+transparent_bg = true
+
+[node name="ProgressBar" type="ProgressBar" parent="Body/Health_Bar/SubViewport"]
+custom_minimum_size = Vector2(100, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -156.0
+offset_right = 50.0
+offset_bottom = -129.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = ExtResource("3_if3dk")
+theme_override_styles/fill = ExtResource("4_sgc5n")
+value = 50.0
+
+[node name="Health_Tile" type="Sprite3D" parent="Body/Health_Bar"]
+visible = false
+flip_h = true
+texture = SubResource("ViewportTexture_cyaqt")
+
+[node name="Components" type="Node3D" parent="Body"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="C_Caster" type="Node3D" parent="Body/Components"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.02212, 0.233038, 0)
+script = ExtResource("4_crngr")
+
+[node name="C_Health" type="Node" parent="Body/Components"]
+script = ExtResource("5_jx1ux")
+
+[node name="C_Status_Effect_Handler" type="Node" parent="Body/Components"]
+script = ExtResource("5_qkpwg")
+
+[node name="C_Step_Handler" type="Node3D" parent="Body/Components"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+script = ExtResource("10_dfv18")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body/Components/C_Step_Handler"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+shape = SubResource("CylinderShape3D_pems3")
+
+[node name="Decal" type="Decal" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00354409, -1, 0.0156631)
+visible = false
+size = Vector3(1.5, 3, 1.5)
+texture_albedo = ExtResource("10_epixi")
+modulate = Color(0, 1, 1, 1)
+upper_fade = 1e-05
+lower_fade = 1e-05
+cull_mask = 1
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Body"]
+
+[node name="InterpolatedTransform" type="Node3D" parent="Body"]
+script = ExtResource("12_waapi")

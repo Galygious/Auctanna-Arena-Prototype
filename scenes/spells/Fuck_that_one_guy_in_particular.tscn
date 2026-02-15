@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://1okrs3jarqjr"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Spell.gd" id="1_pjd4a"]
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Effects/Spell_Projectile.gd" id="2_xvu1f"]
+[ext_resource type="PackedScene" uid="uid://ch8f0to02l58c" path="res://Assets/Projectiles/Fireball_Projectile.tscn" id="3_gs2hx"]
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Effects/Damage.gd" id="4_g8ita"]
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Effects/Burn.gd" id="5_2c8sc"]
+
+[node name="Spell" type="Node"]
+script = ExtResource("1_pjd4a")
+self_targetable = false
+cooldown = 99999.0
+cast_time = 10.0
+
+[node name="Spell_Projectile" type="Node" parent="."]
+script = ExtResource("2_xvu1f")
+projectile = ExtResource("3_gs2hx")
+execute_distance = 10.0
+speed = 10
+scale = 10.0
+
+[node name="Damage" type="Node" parent="Spell_Projectile"]
+script = ExtResource("4_g8ita")
+damage_amount = 10000000000000000
+damage_type = "Oof"
+
+[node name="Burn" type="Node" parent="Spell_Projectile"]
+script = ExtResource("5_2c8sc")
+tick_amount = 11111111
+tick_count = 111111
+duration = 999

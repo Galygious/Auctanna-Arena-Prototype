@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://n7dofci3q766"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/Spells/Spell Constructors/Projectile.gd" id="1_2ewkh"]
+[ext_resource type="Material" uid="uid://bckeuqwf30qog" path="res://Assets/Styles/Magic_Missile_Projectile.tres" id="2_fda4s"]
+[ext_resource type="Material" uid="uid://de8oxwry0j8em" path="res://Assets/Styles/Magic_Missile_Particle.tres" id="3_2e0e7"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_tysol"]
+material = ExtResource("2_fda4s")
+radius = 0.1
+height = 0.5
+radial_segments = 8
+rings = 8
+is_hemisphere = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s0blc"]
+direction = Vector3(0, 0, 1)
+spread = 1.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+gravity = Vector3(2.27, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jrmx6"]
+material = ExtResource("3_2e0e7")
+size = Vector2(0.152, 0.152)
+orientation = 2
+
+[node name="Fire_Ball_Projectile" type="Node3D"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+script = ExtResource("1_2ewkh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0.121005)
+mesh = SubResource("SphereMesh_tysol")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(0.754342, 0, 0, 0, 0.754342, 0, 0, 0, 0.754342, 0, 0, 0)
+amount = 1000
+trail_lifetime = 1.0
+process_material = SubResource("ParticleProcessMaterial_s0blc")
+draw_pass_1 = SubResource("PlaneMesh_jrmx6")

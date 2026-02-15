@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://cqh2njkostjd0"]
+
+[ext_resource type="Script" path="res://Assets/Player/ManualSpawn.gd" id="1_tchmv"]
+[ext_resource type="Script" path="res://Assets/Player/Player.gd" id="2_vhxci"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ux6eh"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_21oem"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8p8n1"]
+top_radius = 0.0
+bottom_radius = 0.1
+height = 0.51
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ugrfu"]
+top_radius = 0.0
+bottom_radius = 0.75
+height = 0.4
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1_tchmv")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16366, 2.29452)
+
+[node name="Body" type="CharacterBody3D" parent="." node_paths=PackedStringArray("focal_point", "camera")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+script = ExtResource("2_vhxci")
+focal_point = NodePath("Focal_Point")
+camera = NodePath("../Camera")
+
+[node name="Colider" type="CollisionShape3D" parent="Body"]
+shape = SubResource("CapsuleShape3D_ux6eh")
+
+[node name="Mesh" type="MeshInstance3D" parent="Body"]
+mesh = SubResource("CapsuleMesh_21oem")
+
+[node name="Focal_Point" type="Node3D" parent="Body"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 1.14717e-08, 0.5, -0.737557)
+mesh = SubResource("CylinderMesh_8p8n1")
+
+[node name="HAT" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 2.30852e-08, -6.59319e-09, -2.30852e-08, 0.849165, -0.528127, -6.59319e-09, 0.528127, 0.849165, -4.4229e-09, 0.85587, 0.198816)
+mesh = SubResource("CylinderMesh_ugrfu")
